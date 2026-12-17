@@ -69,7 +69,7 @@ async function fixture() {
       register: (slot, component) => { if (slot.name === 'conversation.input.dock') Card = component; else SettingsPage = component },
     },
     configForms: { get: () => form, whileServed: (_: unknown, register: () => void) => register() },
-    remote: { session: { modelCatalog: async () => ({ ok: true, value: { groups: [], failures: [] } }) } },
+    remote: { models: { catalog: async () => ({ ok: true, value: { groups: [], failures: [] } }) } },
   } as never)
   const card = createRoot(document.querySelector('#dock')!)
   const settings = createRoot(document.querySelector('#settings')!)

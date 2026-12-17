@@ -1,16 +1,25 @@
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
 import LlmRuntime, { LlmAdapter, createUserMessage, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId, buildSessionHeader, checkSessionLog } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import { Session } from '@deepseek-ai/dsh-session-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { defaults, type Settings } from '../src/core/config.js'
 import { emptyState } from '../src/core/state.js'
 import { apply } from '../src/host/index.js'
 
+function makeSession(id: string, meta?: { origin?: 'subagent' }) {
+  const sessionId = SessionId(id)
+  const log = checkSessionLog(sessionId, buildSessionHeader(sessionId, meta), undefined, undefined, 'snapshot')
+  return Session.fromData(new ArraySessionData(log, {} as never), { mode: 'create' })
+}
+
 async function fixture(pending = false, settings: Partial<Settings> = {}) {
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
+  ctx.provide('sessionProjections', { register: async () => ({ stateOf: () => ({ turn: 0, step: 0 }) }) } as never)
   await ctx.plugin(AgentRegistry)
   let state = emptyState()
   const close = vi.fn(async () => {})
@@ -20,8 +29,7 @@ async function fixture(pending = false, settings: Partial<Settings> = {}) {
   const routes = new Map<string, (request: Request) => Promise<Response>>()
   ctx.provide('connection', { fetch: { register: value => { routes.set(value.path, value.fetch); return () => routes.delete(value.path) } } } as never)
   const agents = await Promise.all(['main', 'child'].map(async id => {
-    const initial = Session.create(SessionId(id))
-    const session = id === 'child' ? Session.create(initial.id, [], { ...initial.header, origin: 'subagent' }) : initial
+    const session = makeSession(id, id === 'child' ? { origin: 'subagent' } : undefined)
     const agent = { id: session.id, session, ctx, options: {}, status: 'idle', inbox: {},
       send() {}, followup() {}, steer() {}, inject() {}, cancel() {},
       runMaintenance: task => task(new AbortController().signal), whenIdle: async () => {},

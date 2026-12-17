@@ -1,8 +1,9 @@
 import { build } from 'esbuild'
 import { createServer } from 'node:http'
+import { fileURLToPath } from 'node:url'
 
 const result = await build({
-  entryPoints: [new URL('client.tsx', import.meta.url).pathname], bundle: true,
+  entryPoints: [fileURLToPath(new URL('client.tsx', import.meta.url))], bundle: true,
   platform: 'browser', format: 'iife', jsx: 'automatic', write: false,
   define: { 'process.env.NODE_ENV': '"production"' },
 })
