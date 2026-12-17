@@ -1,6 +1,6 @@
 {
   "name": "dsh-you-should-know",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "在 DeepSeek Harness 任务中提醒用户理解重要事实和方案取舍。",
   "type": "module",
   "license": "MIT",
@@ -13,7 +13,8 @@
     "url": "https://github.com/lolipop-1x1/dsh-you-should-know/issues"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=24.22.3",
+    "dsh": "^0.3.0-rc.3"
   },
   "main": "./dist/host/index.js",
   "types": "./dist/types/host/index.d.ts",
@@ -61,43 +62,47 @@
     "prepack": "npm run build && node scripts/check-package.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4 || ^4.0.5-alpha.1",
-    "@deepseek-ai/dsh-agent": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-client-connection": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-session": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-storage-domain": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/schemastery": "^3.18.4 || ^3.18.5-alpha.1"
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-agent": ">=0.3.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-client-connection": ">=0.3.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-storage-domain": ">=0.3.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "dependencies": {
-    "zod": "^4.3.6"
+    "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.4",
-    "@deepseek-ai/dsh-agent": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-api-gateway": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-connection": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-store": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-session": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-session": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-storage-domain": "0.2.0-rc.2",
-    "@deepseek-ai/schemastery": "3.18.4",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-api-settings-controller": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-app-boot": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-storage-domain": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-storage-json": "0.3.0-rc.3",
+    "@deepseek-ai/schemastery": "3.20.1",
     "@types/node": "^24.0.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "~19.3.4",
+    "@types/react-dom": "~19.3.0",
     "esbuild": "^0.25.11",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4",
-    "@deepseek-ai/dsh-app-boot": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-storage-json": "0.2.0-rc.2"
+    "vitest": "^3.2.4"
   }
 }

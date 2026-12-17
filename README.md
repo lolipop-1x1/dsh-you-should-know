@@ -26,11 +26,11 @@ A task reminder plugin for DeepSeek Harness. It observes the existing conversati
 
 | Component | Requirement |
 | --- | --- |
-| DeepSeek Harness | `>=0.2.0-rc.2 <0.3.0-0` |
-| Node.js | `>=22.19.0` |
+| DeepSeek Harness | `^0.3.0-rc.3` |
+| Node.js | `>=24.22.3` |
 | Interface | Web, and desktop clients using the same conversation input area |
 
-Development dependencies are locked to `0.2.0-rc.2`; CI covers both `0.2.0-rc.2` and `0.2.1-alpha.1`. The compatibility range covers the 0.2 series, but preview APIs may differ in other versions. The 0.3 series is not yet supported. Profiles without a supported input area do not start automatic observation.
+Development dependencies are locked to `0.3.0-rc.3`; CI verifies against the same version. The compatibility range covers the 0.3 series; the 0.2 series is no longer supported. Preview APIs may still change, so re-run the checks after upgrading Desktop. Profiles without a supported input area do not start automatic observation.
 
 ### Build an installation package from source
 
@@ -45,7 +45,7 @@ npm pack
 Add the generated package to your Harness profile:
 
 ```sh
-dsh plugin --profile web add -w /absolute/path/dsh-you-should-know-0.1.0.tgz
+dsh plugin --profile web add -w /absolute/path/dsh-you-should-know-0.2.0.tgz
 ```
 
 Replace `web` with your profile name and adjust the absolute package path. The `-w` option allows pnpm to install at the profile's workspace root. Desktop users can use the plugin installation interface or bundled CLI.

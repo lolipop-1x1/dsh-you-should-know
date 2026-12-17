@@ -6,8 +6,8 @@ import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
 import type {} from '@deepseek-ai/dsh-api-gateway/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/remote'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-session-controller/types'
+import type {} from '@deepseek-ai/dsh-api-settings-controller/remote'
+import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import type { ClientTransportHooks } from '@deepseek-ai/dsh-client-connection/client'
 import { parseExplanation } from '../core/parser.js'
@@ -17,7 +17,7 @@ import { copy, type CopyKey } from './i18n.js'
 import { createApi, createTopicsApi, type Fetch, type ResponseState } from './api.js'
 import { styles } from './styles.js'
 
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.session']
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.models']
 
 export function apply(ctx: Context): void {
   const globals = globalThis as typeof globalThis & { __DSH_TRANSPORT__?: ClientTransportHooks }
@@ -207,7 +207,7 @@ export function apply(ctx: Context): void {
     const [busy, setBusy] = useState(true)
     const [confirm, setConfirm] = useState<TopicList>()
     const [message, setMessage] = useState<CopyKey | ''>('')
-    const operation = useRef<AbortController>()
+    const operation = useRef<AbortController | undefined>(undefined)
     const run = async (list?: TopicList) => {
       const controller = new AbortController()
       operation.current?.abort()
@@ -264,7 +264,7 @@ export function apply(ctx: Context): void {
     const load = async () => {
       setCatalogLoading(true)
       try {
-        const result = await ctx.remote.session.modelCatalog()
+        const result = await ctx.remote.models.catalog()
         if (!mounted.current) return
         if (!result.ok) { setMessage('catalogError'); return }
         setCatalog(result.value)

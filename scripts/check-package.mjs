@@ -30,13 +30,25 @@ let context
 try {
   const path = join(root, 'cordis.yml')
   await writeFile(path, '[]\n')
-  const modules = ['dsh-llm', 'dsh-agent', 'dsh-storage', 'dsh-storage-json', 'dsh-storage-domain']
+  // DSH 0.3 的 AgentRegistry 依赖 sessionProjections。本检查只验证插件入口与服务生命周期，
+  // 不创建会话，因此提供一个最小的投影注册占位即可，避免引入整套持久化后端。
+  const projectionFixture = join(root, 'session-projections-fixture.mjs')
+  await writeFile(projectionFixture, [
+    'export const name = "ysk-session-projections-fixture"',
+    'export function apply(ctx) {',
+    '  ctx.provide("sessionProjections", { register: async () => ({ stateOf: () => ({ turn: 0, step: 0 }) }) })',
+    '}',
+    '',
+  ].join('\n'))
+  const modules = ['dsh-llm', 'dsh-storage', 'dsh-storage-json', 'dsh-storage-domain']
   // Loader 会把 entry.name 直接交给 import()。必须是 file URL 而不是文件系统路径：
   // Windows 路径（C:\...）会被当成 URL scheme "c:"，抛 ERR_UNSUPPORTED_ESM_URL_SCHEME。
-  const entries = modules.map(id => ({ id, name: pathToFileURL(require.resolve(`@deepseek-ai/${id}`)).href,
+  const entries = [{ id: 'session-projections-fixture', name: pathToFileURL(projectionFixture).href }]
+  entries.push(...modules.map(id => ({ id, name: pathToFileURL(require.resolve(`@deepseek-ai/${id}`)).href,
     ...(id === 'dsh-storage-json' ? { config: { root: join(root, 'storage') } } : {}),
     ...(id === 'dsh-storage-domain' ? { config: { backend: 'json' } } : {}),
-  }))
+  })))
+  entries.push({ id: 'dsh-agent', name: pathToFileURL(require.resolve('@deepseek-ai/dsh-agent')).href })
   entries.push({ id: 'dsh-you-should-know', name: new URL('../dist/host/index.js', import.meta.url).href })
   context = await boot('ysk-package-check', path, [{ insert: entries }])
   assert.ok(context.storageDomain.get('you_should_know'), '插件必须实际打开自身存储域')

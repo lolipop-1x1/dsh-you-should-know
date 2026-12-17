@@ -26,11 +26,11 @@ DeepSeek Harness 的任务提醒插件。在任务进行时，观察已有会话
 
 | 项目 | 要求 |
 | --- | --- |
-| DeepSeek Harness | `>=0.2.0-rc.2 <0.3.0-0` |
-| Node.js | `>=22.19.0` |
+| DeepSeek Harness | `^0.3.0-rc.3` |
+| Node.js | `>=24.22.3` |
 | 界面 | Web，以及使用相同会话输入区的桌面端 |
 
-开发依赖锁定在 `0.2.0-rc.2`，CI 同时覆盖 `0.2.0-rc.2` 与 `0.2.1-alpha.1`。兼容声明覆盖 0.2 系列；其他版本仍可能存在预览 API 差异，0.3 系列尚不支持。没有可展示输入区的 profile 不自动观察。
+开发依赖锁定在 `0.3.0-rc.3`，CI 使用同一版本验证。兼容声明覆盖 0.3 系列；0.2 系列不再支持。预览系列仍可能存在 API 差异，建议升级桌面端后重新运行检查。没有可展示输入区的 profile 不自动观察。
 
 ### 从源码构建安装包
 
@@ -45,7 +45,7 @@ npm pack
 将生成的安装包添加到你的 Harness profile：
 
 ```sh
-dsh plugin --profile web add -w /absolute/path/dsh-you-should-know-0.1.0.tgz
+dsh plugin --profile web add -w /absolute/path/dsh-you-should-know-0.2.0.tgz
 ```
 
 将 `web` 替换为实际 profile 名称，并修改安装包的绝对路径。`-w` 允许 pnpm 在 profile 的 workspace 根安装。桌面端可使用其插件安装入口或随附 CLI。
